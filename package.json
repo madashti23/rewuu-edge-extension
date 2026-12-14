@@ -1,0 +1,11 @@
+{
+  "name": "rewuu-feedback-forms-edge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rewuu Feedback Forms — Microsoft Edge Add-ons extension (Manifest V3, zero dependencies).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "package": "cd src && zip -r ../dist/rewuu-feedback-forms-edge-1.0.0.zip . -x '.*' -x '__MACOSX/*'"
+  }
+}

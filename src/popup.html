@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewuu Feedback Forms</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="icons/icon-48.png" width="28" height="28" alt="" />
+          <div class="brand-text">
+            <span class="brand-name">Rewuu</span>
+            <span class="brand-tag">Feedback Forms</span>
+          </div>
+        </div>
+        <button id="openSettings" class="icon-button" type="button" aria-label="Settings" title="Settings" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="9" cy="6" r="2.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+            <circle cx="10" cy="18" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Connect -->
+      <section id="connectView" class="view">
+        <div class="connect-intro">
+          <h1>Connect your Rewuu account</h1>
+          <p>Paste an API key to see your feedback forms and latest customer conversations here.</p>
+        </div>
+        <form id="connectForm" class="card form-card" novalidate>
+          <label class="field">
+            <span class="field-label">Rewuu API key</span>
+            <input
+              id="apiKeyInput"
+              name="apiKey"
+              type="password"
+              placeholder="rwu_…"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+            />
+          </label>
+          <p id="connectError" class="inline-error" role="alert" hidden></p>
+          <button id="connectButton" class="button primary wide" type="submit">Connect</button>
+        </form>
+        <p class="fine-print">
+          Make a key in Rewuu under <strong>Settings → Integrations → API keys</strong>.
+          <a id="apiKeysLink" href="https://rewuu.com/dashboard/settings?section=integrations&amp;view=keys" target="_blank" rel="noopener noreferrer">Open Rewuu</a>
+        </p>
+        <p class="fine-print subtle">Your key is kept in this browser and sent only to rewuu.com.</p>
+      </section>
+
+      <!-- Main -->
+      <section id="mainView" class="view" hidden>
+        <div class="workspace-bar">
+          <div class="workspace-text">
+            <span class="eyebrow">Connected workspace</span>
+            <strong id="workspaceName">Rewuu</strong>
+          </div>
+          <button id="refreshButton" class="button quiet small" type="button" title="Refresh">Refresh</button>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Rewuu views">
+          <button id="tabForms" class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="formsPanel" data-tab="forms">
+            Forms <span id="formsCount" class="tab-count" hidden></span>
+          </button>
+          <button id="tabConversations" class="tab" type="button" role="tab" aria-selected="false" aria-controls="conversationsPanel" data-tab="conversations">
+            Conversations
+          </button>
+        </nav>
+
+        <main class="panel-wrap">
+          <section id="formsPanel" class="panel" role="tabpanel" aria-labelledby="tabForms">
+            <div class="panel-toolbar">
+              <span class="panel-title">Your forms</span>
+              <button id="newFormButton" class="button primary small" type="button">New form</button>
+            </div>
+
+            <form id="newFormForm" class="card form-card create-form" hidden novalidate>
+              <label class="field">
+                <span class="field-label">Form name</span>
+                <input id="newFormName" type="text" maxlength="60" placeholder="e.g. Café visits" autocomplete="off" required />
+              </label>
+              <label class="field">
+                <span class="field-label">What do you want to learn?</span>
+                <textarea id="newFormPurpose" rows="2" maxlength="200" placeholder="e.g. How guests found their visit" required></textarea>
+              </label>
+              <p id="newFormError" class="inline-error" role="alert" hidden></p>
+              <div class="button-row">
+                <button id="createFormButton" class="button primary small" type="submit">Create form</button>
+                <button id="cancelNewForm" class="button quiet small" type="button">Cancel</button>
+              </div>
+            </form>
+
+            <div id="formsList" class="list" aria-live="polite"></div>
+          </section>
+
+          <section id="conversationsPanel" class="panel" role="tabpanel" aria-labelledby="tabConversations" hidden>
+            <div class="panel-toolbar">
+              <label class="filter-label" for="formFilter">Form</label>
+              <select id="formFilter" class="select" aria-label="Filter conversations by form">
+                <option value="">All forms</option>
+              </select>
+              <button id="refreshConversations" class="button quiet small" type="button">Refresh</button>
+            </div>
+            <div id="conversationsList" class="list" aria-live="polite"></div>
+            <a class="footer-link" href="https://rewuu.com/dashboard/private-feedback" target="_blank" rel="noopener noreferrer">Open Rewuu dashboard</a>
+          </section>
+        </main>
+      </section>
+
+      <!-- Settings -->
+      <section id="settingsView" class="view" hidden>
+        <div class="panel-toolbar settings-head">
+          <button id="backButton" class="button quiet small" type="button">← Back</button>
+          <span class="panel-title">Settings</span>
+        </div>
+        <div class="card account-card">
+          <span class="eyebrow">Connected workspace</span>
+          <strong id="settingsWorkspace" class="account-name">Rewuu</strong>
+          <span id="settingsKeyHint" class="account-key">API key on file</span>
+          <div id="settingsScopes" class="chips"></div>
+        </div>
+        <div class="settings-actions">
+          <a id="settingsKeysLink" class="button secondary wide" href="https://rewuu.com/dashboard/settings?section=integrations&amp;view=keys" target="_blank" rel="noopener noreferrer">Open Rewuu API keys</a>
+          <button id="disconnectButton" class="button danger wide" type="button">Disconnect</button>
+        </div>
+        <p class="fine-print subtle">
+          Disconnecting removes the key from this browser. Nothing else changes in your Rewuu account.
+        </p>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
